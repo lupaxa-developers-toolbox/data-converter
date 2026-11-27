@@ -13,12 +13,7 @@ from .exceptions import DataConverterError
 
 def dumps(data: Mapping[str, Any]) -> str:
     try:
-        return yaml.safe_dump(
-            dict(data),
-            default_flow_style=False,
-            allow_unicode=True,
-            sort_keys=False,
-        )
+        return yaml.safe_dump(dict(data), default_flow_style=False, allow_unicode=True, sort_keys=False)
     except YAMLError as exc:
         raise DataConverterError("Cannot encode value as YAML.") from exc
 

@@ -2,18 +2,13 @@
 
 from __future__ import annotations
 
-import sys
+import tomllib
 from collections.abc import Mapping
 from typing import Any
 
 import tomli_w
 
 from .exceptions import DataConverterError
-
-if sys.version_info >= (3, 11):
-    import tomllib
-else:
-    import tomli as tomllib
 
 
 def dumps(data: Mapping[str, Any]) -> str:

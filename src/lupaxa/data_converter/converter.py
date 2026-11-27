@@ -90,9 +90,7 @@ class DataConverter:
 def _normalize_type(data_type: str) -> DataType:
     normalized = data_type.strip().lower()
     if normalized not in _SUPPORTED_TYPES:
-        raise DataConverterError(
-            f"Unsupported data type: {data_type!r}. Use json, json5, xml, yaml, toml, or dict."
-        )
+        raise DataConverterError(f"Unsupported data type: {data_type!r}. Use json, json5, xml, yaml, toml, or dict.")
     return normalized  # type: ignore[return-value]
 
 
